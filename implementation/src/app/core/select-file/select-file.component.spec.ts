@@ -2,6 +2,7 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { MaterialModule } from 'src/app/material.module';
+import { FilesProvider } from '@shared/files-provider';
 
 import { SelectFileComponent } from './select-file.component';
 
@@ -12,7 +13,8 @@ describe('SelectFileComponent', () => {
   beforeEach(async(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule, RouterTestingModule, MaterialModule],
-      declarations: [ SelectFileComponent ]
+      declarations: [ SelectFileComponent ],
+      providers: [FilesProvider]
     })
     .compileComponents();
   }));

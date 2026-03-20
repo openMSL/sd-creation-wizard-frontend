@@ -3,12 +3,9 @@
 
         <p>  {{'select-file.selectEco' | translate}}</p>
             <div class="dropdown">
-                <button id="dropbtn"class="dropbtn">Gaia-X Trust Framework</button>
+                <button id="dropbtn" class="dropbtn">{{ecosystemDisplayName}}</button>
                 <div class="dropdown-content">
-                    <a (click)="reload('Gaia-X Trust Framework')">Gaia-X Trust Framework</a>
-                    <a (click)="reload('   Trusted Cloud   ')">Trusted Cloud</a>
-	                  <a (click)="reload('PLC AAD Trust Framework')">PLC AAD Trust Framework</a>
-                    <a (click)="reload('GX4FM PLC-AAD')" *ngIf="isGx4FmEnabled()">GX4FM PLC-AAD</a>
+                    <a *ngFor="let eco of ecosystemList" (click)="reload(eco)">{{getDisplayName(eco)}}</a>
                 </div>
             </div>
 
@@ -23,13 +20,14 @@
         <div class="bodyheader">
             <button class ="uploadbutton" (click)="openModal('upload-modal')">{{'select-file.uploadButton' | translate}}  <img src="../../../assets/images/upload.svg" alt="upload shape"></button>
         </div>
-        <section *ngIf="participantFiles?.length>0">
+
+        <section *ngFor="let entry of categories | keyvalue">
             <div class="participant">
-                <span class="text">{{'select-file.participant' | translate}}</span>
+                <span class="text">{{entry.key}} shapes</span>
                 <hr>
             </div>
-            <div fxLayout="row wrap"  fxLayoutGap="16px grid" class="row-files">
-                <div fxFlex="20%" fxFlex.xs="100%" fxFlex.sm="20%" *ngFor="let file of participantFiles">
+            <div fxLayout="row wrap" fxLayoutGap="16px grid" class="row-files">
+                <div fxFlex="20%" fxFlex.xs="100%" fxFlex.sm="20%" *ngFor="let file of entry.value">
                     <button class="file" mat-stroked-button color="primary" (click)="select(file)">
                         {{getFileName(file)}}
                     </button>
@@ -37,93 +35,6 @@
             </div>
         </section>
 
-        <section *ngIf="serviceFiles?.length>0">
-            <div class="participant">
-                <span class="text">{{'select-file.service' | translate}}</span>
-                <hr>
-            </div>
-            <div fxLayout="row wrap"  fxLayoutGap="16px grid" class="row-files">
-                <div fxFlex="20%" fxFlex.xs="100%" fxFlex.sm="20%" *ngFor="let file of serviceFiles">
-                    <button class="file" mat-stroked-button color="primary" (click)="select(file)">
-                        {{getFileName(file)}}
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <section *ngIf="defaultFiles?.length>0">
-            <div class="participant">
-                <span class="text">{{'select-file.default' | translate}}</span>
-                <hr>
-            </div>
-            <div fxLayout="row wrap"  fxLayoutGap="16px grid" class="row-files">
-                <div fxFlex="20%" fxFlex.xs="100%" fxFlex.sm="20%" *ngFor="let file of defaultFiles">
-                    <button class="file" mat-stroked-button color="primary" (click)="select(file)">
-                        {{getFileName(file)}}
-                    </button>
-                </div>
-            </div>
-        </section>
-    <!--Compliance-->
-        <section *ngIf="complianceFiles?.length>0">
-            <div class="participant">
-                <span class="text">Compliance shapes</span>
-                <hr>
-            </div>
-            <div fxLayout="row wrap"  fxLayoutGap="16px grid" class="row-files">
-                <div fxFlex="20%" fxFlex.xs="100%" fxFlex.sm="20%" *ngFor="let file of complianceFiles">
-                    <button class="file" mat-stroked-button color="primary" (click)="select(file)">
-                        {{getFileName(file)}}
-                    </button>
-                </div>
-            </div>
-        </section>
-    <!--End compliance-->
-    <!--Core-->
-        <section *ngIf="coreFiles?.length>0">
-            <div class="participant">
-                <span class="text">Core shapes</span>
-                <hr>
-            </div>
-            <div fxLayout="row wrap"  fxLayoutGap="16px grid" class="row-files">
-                <div fxFlex="20%" fxFlex.xs="100%" fxFlex.sm="20%" *ngFor="let file of coreFiles">
-                    <button class="file" mat-stroked-button color="primary" (click)="select(file)">
-                        {{getFileName(file)}}
-                    </button>
-                </div>
-            </div>
-        </section>
-    <!--End Core-->
-    <!--Other-->
-        <section *ngIf="otherFiles?.length>0">
-            <div class="participant">
-                <span class="text">Other shapes</span>
-                <hr>
-            </div>
-            <div fxLayout="row wrap"  fxLayoutGap="16px grid" class="row-files">
-                <div fxFlex="20%" fxFlex.xs="100%" fxFlex.sm="20%" *ngFor="let file of otherFiles">
-                    <button class="file" mat-stroked-button color="primary" (click)="select(file)">
-                        {{getFileName(file)}}
-                    </button>
-                </div>
-            </div>
-        </section>
-    <!--End Other-->
-    <!--Configuration-->
-        <section *ngIf="configurationFiles?.length>0">
-            <div class="participant">
-                <span class="text">Configuration shapes</span>
-                <hr>
-            </div>
-            <div fxLayout="row wrap"  fxLayoutGap="16px grid" class="row-files">
-                <div fxFlex="20%" fxFlex.xs="100%" fxFlex.sm="20%" *ngFor="let file of configurationFiles">
-                    <button class="file" mat-stroked-button color="primary" (click)="select(file)">
-                        {{getFileName(file)}}
-                    </button>
-                </div>
-            </div>
-        </section>
-    <!--End Configuration-->
     </div>
 </div>
 
