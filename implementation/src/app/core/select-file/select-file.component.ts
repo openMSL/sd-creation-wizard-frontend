@@ -8,6 +8,7 @@ import { FormfieldControlService } from '@services/form-field.service';
 import { Utils } from '@shared/utils';
 import { ModalService } from '../_modal';
 import Swal from 'sweetalert2';
+import {TranslateService} from "@ngx-translate/core";
 import {FilesProvider} from "@shared/files-provider";
 
 /**
@@ -41,6 +42,7 @@ export class SelectFileComponent implements OnInit {
   ecosystemDisplayName: string = 'Gaia-X Trust Framework';
 
   constructor(private apiService: ApiService, private formFieldService: FormfieldControlService, private router: Router,private modalService: ModalService,
+              private translate: TranslateService,
               filesProvider: FilesProvider) {
     this.ecosystemList = filesProvider.getEcosystems();
     // Default to first available ecosystem, or fall back to gax-trust-framework
@@ -71,12 +73,19 @@ export class SelectFileComponent implements OnInit {
       res => {
         this.shaclFile = this.formFieldService.readShaclFile(res);
         this.filteredShapes = this.formFieldService.updateFilteredShapes(this.shaclFile);
+        if (!this.filteredShapes || this.filteredShapes.length === 0) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Unsupported shape',
+            text: 'This SHACL shape uses features that cannot be rendered as a form yet. You can still upload a hand-edited file via the Upload button.',
+            confirmButtonColor: '#673AB7'
+          });
+          return;
+        }
         if (this.filteredShapes.length > 1) {
           this.router.navigate(['/select-shape'], { state: { file: this.shaclFile } });
         }
         else {
-          console.log("this here"+this.shaclFile);
-          console.table(this.shaclFile);
           this.updateSelectedShape();
           this.closeModal('upload-modal');
           this.router.navigate(['/form'], { state: { file: this.shaclFile } });

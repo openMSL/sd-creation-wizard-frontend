@@ -49,6 +49,10 @@ export class DynamicFormComponent implements OnInit {
 
   getFormFields(): void {
     this.shape = this.file?.shapes.find(shape => shape.selected);
+    if (!this.shape) {
+      this.requestSuccess = false;
+      return;
+    }
     this.formFields = this.shape?.fields;
     this.form = this.formfieldService.toFormGroup(this.formFields);
     this.form.addControl('user_prefix', new FormControl());
